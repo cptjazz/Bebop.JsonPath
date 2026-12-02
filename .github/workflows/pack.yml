@@ -35,7 +35,7 @@ jobs:
       id: login
       with:
         user: ${{ secrets.NUGET_USER }}
-    
+
     - name: Upload NuGet package artifacts
       uses: actions/upload-artifact@v7
       with:
