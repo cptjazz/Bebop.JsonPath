@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using System.Text.Json;
 
 namespace Bebop.JsonPath.Internal;
@@ -10,17 +9,20 @@ internal static class JsonPathEvaluator
         var countHelper = new CountHelper();
 
         ReadOnlySpan<JsonElement> nodeSet = [root];
-        
+
         foreach (var segment in segments)
         {
             var c = new ResultCollector(countHelper);
 
             if (segment.IsDescendant)
-                nodeSet = CollectionsMarshal.AsSpan(_ExpandNodeSet(nodeSet));
-
-            foreach (var n in nodeSet)
             {
-                segment.Evaluate(new SelectorContext(n, root), c);
+                foreach (var n in nodeSet)
+                    _EvaluateDescendants(n, root, segment, c);
+            }
+            else
+            {
+                foreach (var n in nodeSet)
+                    segment.Evaluate(new SelectorContext(n, root), c);
             }
 
             nodeSet = c.Results;
@@ -29,34 +31,26 @@ internal static class JsonPathEvaluator
         return [.. nodeSet]; // materialize IEnumerable!
     }
 
-    private static List<JsonElement> _ExpandNodeSet(ReadOnlySpan<JsonElement> nodeSet)
+    private static void _EvaluateDescendants(
+        in JsonElement current,
+        in JsonElement root,
+        Segment segment,
+        in ResultCollector results)
     {
-        var newNodes = new List<JsonElement>(nodeSet.Length);
-
-        static void _Expand(JsonElement current, List<JsonElement> nodes)
+        segment.Evaluate(new SelectorContext(current, root), results);
+        if (current.ValueKind == JsonValueKind.Object)
         {
-            nodes.Add(current);
-            if (current.ValueKind == JsonValueKind.Object)
+            foreach (var property in current.EnumerateObject())
             {
-                foreach (var property in current.EnumerateObject())
-                {
-                    _Expand(property.Value, nodes);
-                }
-            }
-            else if (current.ValueKind == JsonValueKind.Array)
-            {
-                foreach (var element in current.EnumerateArray())
-                {
-                    _Expand(element, nodes);
-                }
+                _EvaluateDescendants(property.Value, root, segment, results);
             }
         }
-
-        foreach (var n in nodeSet)
+        else if (current.ValueKind == JsonValueKind.Array)
         {
-            _Expand(n, newNodes);
+            foreach (var element in current.EnumerateArray())
+            {
+                _EvaluateDescendants(element, root, segment, results);
+            }
         }
-
-        return [.. newNodes];
     }
 }

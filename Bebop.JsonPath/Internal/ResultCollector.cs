@@ -128,6 +128,18 @@ internal readonly ref struct ResultCollector
         _helper.AddList(values);
     }
 
+    public void Add(JsonElement.ArrayEnumerator values)
+    {
+        foreach (var value in values)
+            _helper.Add(value);
+    }
+
+    public void Add(JsonElement.ObjectEnumerator values)
+    {
+        foreach (var value in values)
+            _helper.Add(value.Value);
+    }
+
     public void Add(IEnumerable<JsonElement> values)
     {
         if (values.TryGetNonEnumeratedCount(out var count))

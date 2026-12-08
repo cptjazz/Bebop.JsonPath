@@ -91,14 +91,14 @@ public class EvaluationBenchmarks
         _bebopSimple = BebopJsonPath.Parse("$.store.book[0].title");
         _bebopDescendant = BebopJsonPath.Parse("$.store..price");
         _bebopSlice = BebopJsonPath.Parse("$[0:10:2]");
-        _bebopFilter = BebopJsonPath.Parse("$[?@.price<10]");
+        _bebopFilter = BebopJsonPath.Parse("$.store.book[?@.price<10]");
         _bebopComplexFilter = BebopJsonPath.Parse("$[?@.value>50 && @.active==true]");
         _bebopWildcard = BebopJsonPath.Parse("$.store.book[*].author");
 
         _jeSimple = JeJsonPath.Parse("$.store.book[0].title");
         _jeDescendant = JeJsonPath.Parse("$.store..price");
         _jeSlice = JeJsonPath.Parse("$[0:10:2]");
-        _jeFilter = JeJsonPath.Parse("$[?@.price<10]");
+        _jeFilter = JeJsonPath.Parse("$.store.book[?@.price<10]");
         _jeComplexFilter = JeJsonPath.Parse("$[?@.value>50 && @.active==true]");
         _jeWildcard = JeJsonPath.Parse("$.store.book[*].author");
     }
