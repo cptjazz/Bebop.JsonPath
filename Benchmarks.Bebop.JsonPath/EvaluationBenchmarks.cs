@@ -2,7 +2,6 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
-using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Order;
 using Json.Path;
@@ -107,7 +106,7 @@ public class EvaluationBenchmarks
     // ── Simple property access ────────────────────────────────────────────
 
     [BenchmarkCategory("SimpleEval"), Benchmark(Baseline = true)]
-    public object Bebop_Eval_Simple() => _bebopSimple.Evaluate(_bookStoreElement).ToArray();
+    public object Bebop_Eval_Simple() => _bebopSimple.Evaluate(_bookStoreElement);
 
     [BenchmarkCategory("SimpleEval"), Benchmark]
     public object JsonPathNet_Eval_Simple() => _jeSimple.Evaluate(_bookStoreNode).Matches.ToArray();
@@ -115,7 +114,7 @@ public class EvaluationBenchmarks
     // ── Descendant (recursive) ────────────────────────────────────────────
 
     [BenchmarkCategory("DescendantEval"), Benchmark(Baseline = true)]
-    public object Bebop_Eval_Descendant() => _bebopDescendant.Evaluate(_bookStoreElement).ToArray();
+    public object Bebop_Eval_Descendant() => _bebopDescendant.Evaluate(_bookStoreElement);
 
     [BenchmarkCategory("DescendantEval"), Benchmark]
     public object JsonPathNet_Eval_Descendant() => _jeDescendant.Evaluate(_bookStoreNode).Matches.ToArray();
@@ -123,7 +122,7 @@ public class EvaluationBenchmarks
     // ── Slice on array ────────────────────────────────────────────────────
 
     [BenchmarkCategory("SliceEval"), Benchmark(Baseline = true)]
-    public object Bebop_Eval_Slice() => _bebopSlice.Evaluate(_largeArrayElement).ToArray();
+    public object Bebop_Eval_Slice() => _bebopSlice.Evaluate(_largeArrayElement);
 
     [BenchmarkCategory("SliceEval"), Benchmark]
     public object JsonPathNet_Eval_Slice() => _jeSlice.Evaluate(_largeArrayNode).Matches.ToArray();
@@ -131,7 +130,7 @@ public class EvaluationBenchmarks
     // ── Filter on bookstore ───────────────────────────────────────────────
 
     [BenchmarkCategory("FilterEval"), Benchmark(Baseline = true)]
-    public object Bebop_Eval_Filter() => _bebopFilter.Evaluate(_bookStoreElement).ToArray();
+    public object Bebop_Eval_Filter() => _bebopFilter.Evaluate(_bookStoreElement);
 
     [BenchmarkCategory("FilterEval"), Benchmark]
     public object JsonPathNet_Eval_Filter() => _jeFilter.Evaluate(_bookStoreNode).Matches.ToArray();
@@ -139,7 +138,7 @@ public class EvaluationBenchmarks
     // ── Complex filter on large array ─────────────────────────────────────
 
     [BenchmarkCategory("ComplexFilterEval"), Benchmark(Baseline = true)]
-    public object Bebop_Eval_ComplexFilter() => _bebopComplexFilter.Evaluate(_largeArrayElement).ToArray();
+    public object Bebop_Eval_ComplexFilter() => _bebopComplexFilter.Evaluate(_largeArrayElement);
 
     [BenchmarkCategory("ComplexFilterEval"), Benchmark]
     public object JsonPathNet_Eval_ComplexFilter() => _jeComplexFilter.Evaluate(_largeArrayNode).Matches.ToArray();
@@ -147,7 +146,7 @@ public class EvaluationBenchmarks
     // ── Wildcard ──────────────────────────────────────────────────────────
 
     [BenchmarkCategory("WildcardEval"), Benchmark(Baseline = true)]
-    public object Bebop_Eval_Wildcard() => _bebopWildcard.Evaluate(_bookStoreElement).ToArray();
+    public object Bebop_Eval_Wildcard() => _bebopWildcard.Evaluate(_bookStoreElement);
 
     [BenchmarkCategory("WildcardEval"), Benchmark]
     public object JsonPathNet_Eval_Wildcard() => _jeWildcard.Evaluate(_bookStoreNode).Matches.ToArray();
