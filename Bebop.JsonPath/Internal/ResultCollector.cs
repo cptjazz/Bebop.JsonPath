@@ -41,6 +41,20 @@ internal sealed class CountHelper
 
     public ReadOnlySpan<JsonElement> Slice(int c) => _arr.AsSpan(0, c);
 
+    public Span<JsonElement> Reserve(int count)
+    {
+        EnsureCapacity(checked(_count + count));
+        return _arr.AsSpan(_count, count);
+    }
+
+    public void Advance(int count)
+    {
+        if ((uint)count > (uint)(_arr.Length - _count))
+            throw new ArgumentOutOfRangeException(nameof(count));
+
+        _count += count;
+    }
+
     public static implicit operator int(CountHelper count) => count._count;
 
     public void AddList(ReadOnlySpan<JsonElement> values)
@@ -99,6 +113,10 @@ internal readonly ref struct ResultCollector
     }
 
     public ReadOnlySpan<JsonElement> Results => _helper.Slice(_helper);
+
+    public Span<JsonElement> Reserve(int count) => _helper.Reserve(count);
+
+    public void Advance(int count) => _helper.Advance(count);
 
     public void Add(in JsonElement value)
     {
